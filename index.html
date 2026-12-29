@@ -370,6 +370,12 @@ dt{font:750 1.45rem/1.1 var(--titel);margin-top:.8rem}dd{margin:.1rem 0 0}
 }
 
 #sicht>*{flex:none}#sicht>.karte:not(.auf){flex:0 1 auto}
+/* ---------- Review ---------- */
+#nachlese h3{font:750 1.5rem/1.1 var(--titel);margin:1.4rem 0 .5rem}#nachlese ul{display:grid;gap:.55rem}#nachlese li{background:#e4edf3;border-radius:.8rem;padding:.6rem .8rem}#nachlese li>b{display:block;line-height:1.3}#nachlese li>p{margin:.15rem 0 .45rem;color:#35506f}#nachlese li>small{color:#41597a}
+#nachlese li div{display:flex;flex-wrap:wrap;gap:.35rem}#nachlese li span{display:inline-flex;align-items:center;gap:.3rem;border-radius:1rem;padding:.1rem .65rem;background:#cddbe6;font-weight:650;font-size:max(.92rem,14px);overflow-wrap:anywhere}#nachlese li span .ic{width:1rem;height:1rem}#nachlese li .ja{background:var(--gruen);color:#fff}#nachlese li .nein{background:#f6d5da;color:#7a1428}
+.nlleute{display:flex;flex-wrap:wrap;gap:.4rem}.nlleute button{display:flex;align-items:center;gap:.5rem;min-height:46px;border-radius:.8rem;padding:.25rem .8rem .25rem .4rem;background:#dce9f2;text-align:left;line-height:1.15}.nlleute button:first-child{padding-left:.8rem}.nlleute small{display:block;color:#41597a}.nlleute [aria-pressed=true]{background:var(--gold)}.nlleute [aria-pressed=true] small{color:#4a3308}.nlleute .kopf{width:2rem;height:2rem}
+.nlnur{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:48px;margin-top:.5rem;font-weight:650;text-align:left}.nlnur i{width:3.3rem;height:1.8rem;border-radius:1rem;background:#8ea2b8;position:relative;flex:none}.nlnur i::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.4rem;height:1.4rem;border-radius:50%;background:#fff;transition:transform .2s}.nlnur[aria-checked=true] i{background:var(--gruen)}.nlnur[aria-checked=true] i::after{transform:translateX(1.5rem)}
+.nlwahl{display:block;font-weight:650;margin-bottom:.8rem}.nlwahl select{display:block;width:100%;margin-top:.25rem;font:inherit;font-size:16px;min-height:46px;border-radius:.7rem;border:.12rem solid #8fb0c9;background:#fff;color:inherit;padding:0 .6rem}#nachlese>.neben{margin-top:1.2rem;background:#dce9f2}
 /* ---------- Online ---------- */
 #band{position:absolute;z-index:7;left:50%;top:3.6rem;transform:translateX(-50%);background:var(--rot);color:#fff;font-weight:700;border-radius:.7rem;padding:.4rem 1rem;max-width:92%;text-align:center;box-shadow:0 .25rem 0 var(--rot2)}
 .netzform .mensch{max-width:26rem;margin:1rem 0 .7rem}.wortfeld{display:block;max-width:26rem;margin-bottom:1.1rem}.wortfeld span{font-weight:700}
@@ -437,7 +443,7 @@ dt{font:750 1.45rem/1.1 var(--titel);margin-top:.8rem}dd{margin:.1rem 0 0}
     <button type="button" role="switch" data-a="schalter" data-v="ton" data-schalter="ton"><span>Sounds</span><i></i></button>
     <button type="button" role="switch" data-a="schalter" data-v="musik" data-schalter="musik"><span>Music at the start and the end</span><i></i></button>
   </div>
-  <div class="stapelknopf"><button class="neben" type="button" data-a="regeln">How to play</button><button class="neben" type="button" data-a="quellen">Sources and thanks</button><button class="neben rot" type="button" id="mEnde" data-a="beenden">End the game</button></div>
+  <div class="stapelknopf"><button class="neben" type="button" data-a="regeln">How to play</button><button class="neben" type="button" id="mNach" data-a="nachlese">Who knew what?</button><button class="neben" type="button" data-a="quellen">Sources and thanks</button><button class="neben rot" type="button" id="mEnde" data-a="beenden">End the game</button></div>
 </dialog>
 
 <dialog id="regeln" aria-labelledby="rh"><button class="x" type="button" data-a="zu" data-ic="zu" aria-label="Close"></button>
@@ -452,9 +458,14 @@ dt{font:750 1.45rem/1.1 var(--titel);margin-top:.8rem}dd{margin:.1rem 0 0}
     <dt>Zooming the map</dt><dd>Use two fingers, the mouse wheel or the buttons on the side. Drag to move the map, tap to place your pin.</dd>
     <dt>Non-stop</dt><dd>40 seconds: true or false? Every right answer puts a loaf of non on your pile.</dd>
     <dt>Men kimman?</dt><dd>Five hints. Whoever buzzes first may guess. On a keyboard everyone has their own key, on a tablet or phone you tap your puppet.</dd>
+    <dt>Who knew what?</dt><dd>At the end, or any time from the menu, you can see every question with the right answer and who got it. Your device keeps the last twelve games.</dd>
     <dt>The Last Piyola</dt><dd>In the final, everyone secretly bets on one single question.</dd>
   </dl>
   <p>On a keyboard, A to D or 1 to 4 picks an answer and Enter moves on. On the map, plus and minus zoom and 0 shows everything again. The game remembers where you are, so you can take a break at any time. Nobody drops below zero.</p>
+</dialog>
+
+<dialog id="nachlese" aria-labelledby="nh"><button class="x" type="button" data-a="zu" data-ic="zu" aria-label="Close"></button>
+  <h2 id="nh">Who knew what?</h2><div id="nltext"></div><button class="neben" type="button" data-a="nlkopie">Copy as text</button>
 </dialog>
 
 <dialog id="quellen" aria-labelledby="qh"><button class="x" type="button" data-a="zu" data-ic="zu" aria-label="Close"></button>
@@ -1094,7 +1105,8 @@ ${berg('M0 470L120 330L210 392L350 236L470 356L560 300L700 420L820 350L960 452L1
    GitHub Pages itself only delivers this file; it never sees a game. */
 (() => {
   'use strict';
-  const SERVER = window.NETZ_SERVER || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+  const SERVER = window.NETZ_SERVER || ['wss://mqtt.eclipseprojects.io:443/mqtt', { url: 'wss://public.cloud.shiftr.io:443', name: 'public', wort: 'public' }, 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+  // The first two use port 443 like any website, because hotel and office networks often block the other ports
   const MAX = 8, STILL = 14000; // silent for longer than this (ms) counts as offline
   const enc = new TextEncoder(), dec = new TextDecoder();
   const zufall = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -1103,13 +1115,13 @@ ${berg('M0 470L120 330L210 392L350 236L470 356L560 300L700 420L820 350L960 452L1
   const str = s => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
   const paket = (kopf, koerper) => { const l = []; let n = koerper.length; do { let b = n % 128; n = Math.floor(n / 128); if (n) b |= 128; l.push(b); } while (n); const o = new Uint8Array(1 + l.length + koerper.length); o[0] = kopf; o.set(l, 1); o.set(koerper, 1 + l.length); return o; };
   class Leitung {
-    constructor(url, thema, an, auf) { Object.assign(this, { url, thema, an, auf, offen: false, zu: false, pause: 1000 }); this.los(); }
+    constructor(ziel, thema, an, auf) { Object.assign(this, { url: ziel.url || ziel, konto: ziel.name ? ziel : null, thema, an, auf, offen: false, zu: false, pause: 1000 }); this.los(); }
     los() {
       if (this.zu) return;
       let ws; try { ws = new WebSocket(this.url, 'mqtt'); } catch { return; }
       this.ws = ws; ws.binaryType = 'arraybuffer'; let puffer = new Uint8Array(0);
       const wecker = setTimeout(() => ws.close(), 9000);
-      ws.onopen = () => ws.send(paket(0x10, [...str('MQTT'), 4, 2, 0, 40, ...str('choynak' + zufall(7))]));
+      ws.onopen = () => ws.send(paket(0x10, [...str('MQTT'), 4, this.konto ? 0xc2 : 2, 0, 40, ...str('choynak' + zufall(7)), ...(this.konto ? [...str(this.konto.name), ...str(this.konto.wort)] : [])]));
       ws.onmessage = e => {
         const neu = new Uint8Array(e.data), p = new Uint8Array(puffer.length + neu.length); p.set(puffer); p.set(neu, puffer.length); puffer = p;
         for (;;) {
@@ -1735,7 +1747,7 @@ ${N.host ? `<div class="wahlen"><div><h2>How long?</h2>${seg('len', [['kurz', 'S
   ACT.fott = v => { G.S.spieler.splice(+v, 1); T.play('klick'); G.zeig({ ruhig: true }); };
   ACT.opt = v => { const [k, w] = v.split(':'); G.S.opt[k] = k === 'zeit' ? w === 'true' : w; T.play('klick'); G.zeig({ ruhig: true }); };
   ACT.losgehts = () => {
-    const S = G.S, da = new Set(); if (S.spieler.length < 2) return; S.nr = Date.now();
+    const S = G.S, da = new Set(); if (S.spieler.length < 2) return; S.nr = Date.now(); S.log = [];
     S.spieler.forEach((p, i) => {
       let n = p.name.trim() || ['Dad', 'Mum', 'Me', 'Guest', 'Friend', 'Cousin'][i], b = n, z = 2;
       while (da.has(n.toLowerCase())) n = b.slice(0, 10) + ' ' + z++;
@@ -1814,8 +1826,10 @@ ${N.host ? `<div class="wahlen"><div><h2>How long?</h2>${seg('len', [['kurz', 'S
     if (v >= 0) { T.play('wirbel'); G.zeig({ ruhig: true }); G.laune('staunt'); }
     G.spaeter(v < 0 ? 900 : G.ruhig ? 300 : 1350, () => f.ph === 'wahl' ? loese() : loeseKlau());
   };
+  const merkt = x => (G.S.log ||= []).push(x); // log for the review
   const loese = () => {
-    const { S } = G, f = S.f, { wert } = fr(), p = sp(S.cur), w = wert * (f.dop ? 2 : 1);
+    const { S } = G, f = S.f, { z, wert } = fr(), p = sp(S.cur), w = wert * (f.dop ? 2 : 1);
+    merkt({ t: 'b', c: z.c, q: z.q, a: { [S.cur]: f.wahl } });
     if (f.wahl === 0) {
       f.ph = 'auf'; p.st.richtig++; G.punkte(S.cur, w); T.play('richtig');
       if (f.pa !== null) { G.punkte(f.pa, w); G.sag('kluengelja', { n: p.name, m: sp(f.pa).name }, 'jubel'); } else G.sag('richtig', { n: p.name }, 'jubel');
@@ -1830,7 +1844,7 @@ ${N.host ? `<div class="wahlen"><div><h2>How long?</h2>${seg('len', [['kurz', 'S
   };
   const loeseKlau = () => {
     const { S } = G, f = S.f, { wert } = fr(), n = sp(f.dieb).name;
-    f.ph = 'auf';
+    f.ph = 'auf'; const e = S.log?.at(-1); if (e?.t === 'b') e.a[f.dieb] = f.dw;
     if (f.dw === 0) { G.punkte(f.dieb, wert / 2); sp(f.dieb).st.klau++; T.play('richtig'); G.sag('geklaut', { n }, 'jubel'); G.zeig({ ruhig: true }); G.kamelleAn(f.dieb); }
     else { G.punkte(f.dieb, -50); T.play('falsch'); G.sag('klaufalsch', { n }, 'traurig'); G.zeig({ ruhig: true }); }
   };
@@ -1879,6 +1893,7 @@ ${N.host ? `<div class="wahlen"><div><h2>How long?</h2>${seg('len', [['kurz', 'S
   };
   const schaetzAuf = () => {
     const { S } = G, e = S.e;
+    merkt({ t: 'e', q: e.l[e.i], a: { ...e.w } });
     e.ph = 'auf'; G.sag('schaetzauf', {}, 'staunt'); G.zeig(); T.play('wirbel');
     const erg = schaetzRang();
     if (!G.ruhig) G.zaehl($('#wahr'), 0, window.SCHAETZ[e.l[e.i]].a);
@@ -2046,7 +2061,7 @@ ${N.host ? `<div class="wahlen"><div><h2>How long?</h2>${seg('len', [['kurz', 'S
   };
   const karteAuf = () => {
     const { S } = G, m = S.m; blick = null;
-    m.ph = 'auf'; const erg = karteRang();
+    m.ph = 'auf'; const erg = karteRang(); merkt({ t: 'm', q: m.l[m.i], a: Object.fromEntries(erg.map(x => [x.p, Math.round(x.d / 1000)])) });
     erg.forEach(x => { if (x.pt) { sp(x.p).st.karte += x.pt; G.punkte(x.p, x.pt); } });
     if (erg[0]?.pt > 100) { G.sag('kartegut', { n: sp(erg[0].p).name }, 'jubel'); T.play('richtig'); } else { G.sag('karteschlecht', {}, 'traurig'); T.play('falsch'); }
     G.zeig({ ruhig: true, oben: true }); if (erg[0]?.pt > 100) G.kamelleAn(erg[0].p);
@@ -2060,10 +2075,10 @@ ${N.host ? `<div class="wahlen"><div><h2>How long?</h2>${seg('len', [['kurz', 'S
     S.s = 'akkord'; if (N.an) { Object.assign(S.a, { l: S.a.l.slice(0, 40), erg: {} }); G.sag('akkordalle'); return G.zeig(); }
     akkordVor();
   };
-  const akkordVor = () => { const { S } = G; Object.assign(S.a, { ph: 'vor', ok: 0, bad: 0, fehler: [] }); G.sag('akkordvor', { n: sp(S.a.r[S.a.k]).name }); G.zeig(); };
+  const akkordVor = () => { const { S } = G; Object.assign(S.a, { ph: 'vor', ok: 0, bad: 0, fehler: [], ja: [] }); G.sag('akkordvor', { n: sp(S.a.r[S.a.k]).name }); G.zeig(); };
   const klotzStapel = (n, s = 5) => `<div class="stapel" style="--s:${s};--r:${Math.max(1, Math.ceil(n / s))}" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--x:${i % s};--y:${Math.floor(i / s)}" class="${i === n - 1 ? 'neu' : ''}"></i>`).join('')}<b>${n || ''}</b></div>`;
   /* Online everyone bakes at the same time, each phone counts for itself */
-  const teig = () => { const a = G.S.a; if (!N.an) return a; const k = N.bild(G.S); if (N.akk?.k !== k) N.akk = { k, z: 0, ok: 0, bad: 0, fehler: [], l: a.l }; return N.akk; };
+  const teig = () => { const a = G.S.a; if (!N.an) return a; const k = N.bild(G.S); if (N.akk?.k !== k) N.akk = { k, z: 0, ok: 0, bad: 0, fehler: [], ja: [], l: a.l }; return N.akk; };
   const falschListe = f => f.length ? `<h2>What would have been right</h2><ul class="fehler">${f.slice(0, 5).map(i => { const x = window.AKKORD[i]; return x ? `<li><b class="${x[1] ? 'doch' : ''}">${esc(x[0])}</b> ${x[1] ? 'Yes, that is true.' : esc(x[2])}</li>` : ''; }).join('')}</ul>` : '';
   const brotPunkte = x => Math.max(0, x.ok * 50 - x.bad * 25);
   const akkordAlle = () => {
@@ -2084,13 +2099,14 @@ ${N.host ? `<div class="wahlen"><div><h2>How long?</h2>${seg('len', [['kurz', 'S
     return `<section class="platte akkerg"><p class="oben"><span>${esc(sp(p).name)}</span></p><div class="ergakk">${a.ok ? klotzStapel(a.ok, a.ok > 15 ? 10 : 5) : ''}<div><p class="wahrheit"><b>${a.ok}</b> ${a.ok === 1 ? 'loaf' : 'loaves'}</p><p>${a.ok} right, ${a.bad} wrong. That makes ${zahl(Math.max(0, pt))} so‘m.</p></div></div>${a.fehler.length ? `<h2>What would have been right</h2><ul class="fehler">${a.fehler.slice(0, 5).map(i => { const x = window.AKKORD[i]; return `<li><b class="${x[1] ? 'doch' : ''}">${esc(x[0])}</b> ${x[1] ? 'Yes, that is true.' : esc(x[2])}</li>`; }).join('')}</ul>` : a.ok ? '<p class="ut">Not a single mistake. Respect!</p>' : ''}${weiter(a.k + 1 < a.r.length ? 'Next player' : 'Next')}</section>`;
   };
   ACT.akkordLos = () => { const { S } = G; if (S.a.ph !== 'vor') return; S.a.ph = 'lauf'; if (N.an) { const k = N.bild(S); setTimeout(() => { if (N.host && N.bild(G.S) === k) N.intern(ACT.ohne); }, 55000); } T.play('klingel'); G.laune('froh'); G.zeig(); };
-  NACH.akkord = () => { if (N.an) { if (N.tippt()) G.uhr(40, () => { const o = teig(); T.play('klotz'); N.geheim('akk', { ok: o.ok, bad: o.bad, fehler: o.fehler.slice(0, 5), z: o.z }); }, 8, true); } else if (G.S.a.ph === 'lauf') G.uhr(40, akkordEnde, 8); };
+  NACH.akkord = () => { if (N.an) { if (N.tippt()) G.uhr(40, () => { const o = teig(); T.play('klotz'); N.geheim('akk', { ok: o.ok, bad: o.bad, fehler: o.fehler.slice(0, 40), ja: o.ja.slice(0, 40), z: o.z }); }, 8, true); } else if (G.S.a.ph === 'lauf') G.uhr(40, akkordEnde, 8); };
   let sperre = 0;
   ACT.akk = v => {
     const a = teig(); if (G.S.a.ph !== 'lauf' || (N.an && !N.tippt()) || performance.now() < sperre) return;
     sperre = performance.now() + 240;
     const id = a.l[a.z % a.l.length], ok = window.AKKORD[id][1] === +v;
     if (!N.an) G.merke('akkord', id); a.z++;
+    if (ok) (a.ja ||= []).push(id);
     if (ok) { a.ok++; T.play('stapel'); $('#stapel').innerHTML = klotzStapel(a.ok); } else { a.bad++; a.fehler.push(id); T.play('krach'); }
     G.laune(ok ? 'jubel' : 'traurig');
     const k = $('.karteakk'); k.classList.remove('gut', 'schlecht'); void k.offsetWidth; k.classList.add(ok ? 'gut' : 'schlecht');
@@ -2098,7 +2114,7 @@ ${N.host ? `<div class="wahlen"><div><h2>How long?</h2>${seg('len', [['kurz', 'S
   };
   const akkordEnde = () => {
     const { S } = G, a = S.a, p = a.r[a.k]; if (a.ph !== 'lauf') return;
-    a.ph = 'nach'; T.play('gong'); sp(p).st.akkord += a.ok;
+    a.ph = 'nach'; T.play('gong'); sp(p).st.akkord += a.ok; merkt({ t: 'n', p, ja: a.ja || [], nein: a.fehler });
     const pt = Math.max(0, a.ok * 50 - a.bad * 25); if (pt) G.punkte(p, pt);
     G.sag(a.ok === 1 ? ['One loaf. Better than crumbs!', 'Non: bread.'] : a.ok ? 'akkordnach' : 'akkordnull', { k: a.ok, n: sp(p).name }, a.ok > a.bad ? 'jubel' : 'traurig'); G.zeig(); if (pt) G.kamelleAn(p);
   };
@@ -2125,7 +2141,7 @@ ${N.host ? `<div class="wahlen"><div><h2>How long?</h2>${seg('len', [['kurz', 'S
   ACT.waeWahl = v => {
     const { S } = G, w = S.w; if (w.ph !== 'wahl' || w.wahl !== null) return; w.wahl = +v; T.play('wirbel'); G.zeig({ ruhig: true });
     G.spaeter(G.ruhig ? 300 : 1200, () => {
-      const n = sp(w.p).name;
+      const n = sp(w.p).name; let e = S.log?.at(-1); if (e?.t !== 'w' || e.q !== w.l[w.i]) merkt(e = { t: 'w', q: w.l[w.i], a: {} }); e.a[w.p] = w.wahl;
       if (w.wahl === 0) { w.gew = w.p; sp(w.p).st.wae += wert(w.h); G.punkte(w.p, wert(w.h)); T.play('richtig'); w.ph = 'auf'; w.falsch = []; G.sag('richtig', { n }, 'jubel'); G.zeig({ ruhig: true }); G.kamelleAn(w.gew); return; }
       G.punkte(w.p, -100); w.out.push(w.p); (w.falsch ||= []).push(w.wahl); T.play('falsch'); G.sag('falsch', { n }, 'traurig');
       if (w.out.length >= S.spieler.length) return waeAuf(true);
@@ -2172,7 +2188,7 @@ ${auf ? los ? `<ol class="rang finrang">${x.r.map((j, i) => `<li style="--d:${0.
     const { S } = G, x = S.x; if (N.gast || x.ph !== 'auf' || x.los) return;
     T.play('wirbel'); G.spaeter(G.ruhig || x.schnell ? 500 : 1500, () => T.play('wirbel'));
     G.spaeter(G.ruhig || x.schnell ? 900 : 3100, () => {
-      x.los = true; let gut = 0;
+      x.los = true; let gut = 0; merkt({ t: 'f', q: x.q, a: { ...x.ant } });
       x.r.forEach(i => { if (x.ant[i] === 0) { gut++; if (x.bet[i]) G.punkte(i, x.bet[i]); } else x.weg = Object.assign(x.weg || {}, { [i]: -G.punkte(i, -x.bet[i]) }); });
       T.play(gut ? 'tusch' : 'falsch'); G.sag(gut ? ['To‘g‘ri! What a final!', 'To‘g‘ri: correct.'] : ['Voy! Nobody knew it!', 'Voy: oh my!'], {}, gut ? 'jubel' : 'traurig'); G.zeig({ ruhig: true });
       x.r.forEach(i => { if (x.ant[i] === 0) G.kamelleAn(i); });
@@ -2188,7 +2204,7 @@ ${auf ? los ? `<ol class="rang finrang">${x.r.map((j, i) => `<li style="--d:${0.
     const { S } = G, s = S.s;
     if (s === 'schaetz' && a === 'zahl') { S.e.w[p] = klemm(Math.round(zahlDa(v)), 0, 9999999); if (allesDa(S.e.w)) return schaetzAuf(); }
     else if (s === 'karte' && a === 'nadel' && Array.isArray(v)) { S.m.p[p] = [zahlDa(v[0]), zahlDa(v[1])]; if (allesDa(S.m.p)) return karteAuf(); }
-    else if (s === 'akkord' && a === 'akk') { S.a.erg[p] = { ok: klemm(Math.round(zahlDa(v.ok)), 0, 160), bad: klemm(Math.round(zahlDa(v.bad)), 0, 160), z: klemm(Math.round(zahlDa(v.z)), 0, 40), fehler: (Array.isArray(v.fehler) ? v.fehler : []).slice(0, 5).map(zahlDa) }; if (allesDa(S.a.erg)) return brotAuf(); }
+    else if (s === 'akkord' && a === 'akk') { S.a.erg[p] = { ok: klemm(Math.round(zahlDa(v.ok)), 0, 160), bad: klemm(Math.round(zahlDa(v.bad)), 0, 160), z: klemm(Math.round(zahlDa(v.z)), 0, 40), fehler: (Array.isArray(v.fehler) ? v.fehler : []).slice(0, 40).map(zahlDa), ja: (Array.isArray(v.ja) ? v.ja : []).slice(0, 40).map(zahlDa) }; if (allesDa(S.a.erg)) return brotAuf(); }
     else if (s === 'finale' && a === 'setz' && S.x.ph === 'einsatz') { const w = saetze(p).includes(+v) ? +v : 0; S.x.bet[p] = w; sp(p).st.mut = w / Math.max(200, sp(p).k); T.play('kamelle'); if (allesDa(S.x.bet)) return finFrage(); }
     else if (s === 'finale' && a === 'ant' && S.x.ph === 'frage') { S.x.ant[p] = klemm(Math.round(zahlDa(v)), 0, 3); T.play('klotz'); if (allesDa(S.x.ant)) return finAuf(); }
     else return;
@@ -2198,7 +2214,7 @@ ${auf ? los ? `<ol class="rang finrang">${x.r.map((j, i) => `<li style="--d:${0.
     const { S } = G, a = S.a; a.ph = 'nach'; T.play('gong');
     const l = Object.entries(a.erg).map(([i, x]) => [+i, x]).sort((x, y) => brotPunkte(y[1]) - brotPunkte(x[1]));
     a.l.slice(0, Math.max(0, ...l.map(x => x[1].z))).forEach(id => G.merke('akkord', id));
-    l.forEach(([i, x]) => { sp(i).st.akkord += x.ok; if (brotPunkte(x)) G.punkte(i, brotPunkte(x)); });
+    l.forEach(([i, x]) => { merkt({ t: 'n', p: i, ja: x.ja, nein: x.fehler }); delete x.ja; sp(i).st.akkord += x.ok; if (brotPunkte(x)) G.punkte(i, brotPunkte(x)); });
     if (l[0]?.[1].ok) G.sag('akkordnach', { k: l[0][1].ok, n: sp(l[0][0]).name }, 'jubel'); else G.sag('akkordnull', {}, 'traurig');
     G.zeig(); if (l[0]?.[1].ok) G.kamelleAn(l[0][0]);
   };
@@ -2240,9 +2256,64 @@ ${auf ? los ? `<ol class="rang finrang">${x.r.map((j, i) => `<li style="--d:${0.
     const l = G.S.spieler, r = l.map((p, i) => i).sort((a, b) => l[b].k - l[a].k), o = G.S.orden || orden(), platz = i => 1 + l.filter(p => p.k > l[i].k).length;
     const podest = [r[1], r[0], r[2]].filter(i => i !== undefined);
     return `<section class="ende"><div class="podest">${podest.map(i => `<div class="stufe s${platz(i)}" style="--f:${FARBEN[i]}"><span class="fig">${A.puppe(l[i].av)}</span><div><i>${platz(i)}</i><b>${esc(l[i].name)}</b><span>${zahl(l[i].k)}</span></div></div>`).join('')}</div>
-<div class="platte orden"><h2>And the medals go to …</h2><ul>${r.map(i => `<li>${kopf(i)}<span><b>${esc(l[i].name)}: ${esc(o[i][0])}</b><small>${esc(o[i][1])}</small></span><em>${zahl(l[i].k)}</em></li>`).join('')}</ul><div class="knoepfe">${N.an && !N.host ? `<p class="warte">${esc(N.chef())} can start another game.</p>` : `<button class="haupt" data-a="nochens" data-haupt>Yana!${I.pfeil}</button>`}<button class="neben" data-a="${N.an ? 'raus' : 'neu'}">${N.an ? 'Leave the table' : 'Other players'}</button></div></div></section>`;
+<div class="platte orden"><h2>And the medals go to …</h2><ul>${r.map(i => `<li>${kopf(i)}<span><b>${esc(l[i].name)}: ${esc(o[i][0])}</b><small>${esc(o[i][1])}</small></span><em>${zahl(l[i].k)}</em></li>`).join('')}</ul><div class="knoepfe">${N.an && !N.host ? `<p class="warte">${esc(N.chef())} can start another game.</p>` : `<button class="haupt" data-a="nochens" data-haupt>Yana!${I.pfeil}</button>`}<button class="neben" data-a="${N.an ? 'raus' : 'neu'}">${N.an ? 'Leave the table' : 'Other players'}</button><button class="neben" data-a="nachlese">Who knew what?</button></div></div></section>`;
   };
   ACT.nochens = () => { const alt = G.S; G.S = G.frisch(); G.S.spieler = alt.spieler.map(p => ({ id: p.id, name: p.name, av: p.av, k: 0 })); G.S.opt = alt.opt; ACT.losgehts(); };
+})();
+</script>
+<script>
+/* Review: who knew what? The game keeps a log (S.log), this dialog shows it, for this game and for past ones.
+   Log entries: b board, w riddle, f final: { t, q, a: { player: chosen answer, 0 = right, -1 = none } } (b also has c = topic)
+   e estimate: a = number typed; m map: a = kilometres off; n true or false: p player, ja / nein = claims judged right / wrong */
+(() => {
+  'use strict';
+  const G = window.G, A = window.ART, { $, esc, zahl, ACT, lager } = G, I = A.icons;
+  const RUNDE = { b: 'The Tile Wall', e: 'Qancha? Estimates', m: 'Qayerda? Map', n: 'Non-stop, true or false', w: 'Men kimman? Riddles', f: 'The Last Piyola' };
+  const w = { spiel: 0, p: -1, nur: false };
+  let spiele = [];
+
+  /* Turns the log into a list: { t, frage, antwort, wer: [[player, text, 1 right / 0 wrong / null neither]] } */
+  const liste = log => {
+    const l = [], claims = {};
+    for (const x of Array.isArray(log) ? log : []) {
+      const a = Object.entries(x.a || {}).map(([p, v]) => [+p, v]);
+      if (x.t === 'b') { const q = window.BOARD[x.c]?.q[x.q]; if (q) l.push({ t: 'b', thema: window.BOARD[x.c].k, frage: q[1], antwort: q[2], wer: a.map(([p, v]) => [p, v < 0 ? 'no answer' : v ? q[2 + v] : '', v === 0 ? 1 : 0]) }); }
+      if (x.t === 'w') { const q = window.WAE[x.q]; if (q) l.push({ t: 'w', frage: q.h[4], antwort: q.a, wer: a.map(([p, v]) => [p, v ? q.o[v - 1] : '', v === 0 ? 1 : 0]) }); }
+      if (x.t === 'f') { const q = window.FINALE[x.q]; if (q) l.push({ t: 'f', thema: q.c, frage: q.q, antwort: q.a[0], wer: a.map(([p, v]) => [p, v < 0 ? 'no answer' : v ? q.a[v] : '', v === 0 ? 1 : 0]) }); }
+      if (x.t === 'e') { const q = window.SCHAETZ[x.q]; if (q) { const nah = Math.min(...a.map(y => Math.abs(y[1] - q.a))); l.push({ t: 'e', frage: q.q, antwort: `${zahl(q.a)} ${q.u}`, wer: a.sort((y, z) => Math.abs(y[1] - q.a) - Math.abs(z[1] - q.a)).map(([p, v]) => [p, zahl(v) + (v === q.a ? ', exactly' : Math.abs(v - q.a) === nah ? ', closest' : ''), v === q.a ? 1 : null]) }); } }
+      if (x.t === 'm') { const q = window.ORTE[x.q]; if (q) l.push({ t: 'm', frage: q.n, antwort: q.x, wer: a.sort((y, z) => y[1] - z[1]).map(([p, v]) => [p, v ? `${zahl(v)} km off` : 'bullseye', v * 1000 <= q.t ? 1 : null]) }); }
+      if (x.t === 'n') for (const [ids, ok] of [[x.ja, 1], [x.nein, 0]]) for (const id of ids || []) {
+        const q = window.AKKORD[id]; if (!q) continue;
+        if (!claims[id]) { claims[id] = { t: 'n', frage: q[0], antwort: q[1] ? 'True' : 'False. ' + q[2], wer: [] }; l.push(claims[id]); }
+        claims[id].wer.push([x.p, '', ok]);
+      }
+    }
+    return l;
+  };
+  const jetzt = () => { const S = G.S; return S.log?.length ? { nr: S.nr, zeit: S.nr, spieler: S.spieler.map(p => ({ name: p.name, av: p.av, k: p.k })), log: S.log } : null; };
+  const name = (s, p) => s.spieler[p]?.name || '?';
+  const quote = (l, p) => { const x = l.flatMap(q => q.wer).filter(y => (p < 0 || y[0] === p) && y[2] !== null); return [x.filter(y => y[2]).length, x.length]; };
+  const sieht = (l, nur, p) => l.map(q => ({ ...q, wer: q.wer.filter(y => p < 0 || y[0] === p) })).filter(q => q.wer.length && (!nur || q.wer.some(y => y[2] === 0)));
+  const zeichne = () => {
+    const s = spiele[w.spiel], l = liste(s.log), sicht = sieht(l, w.nur, w.p);
+    $('#nltext').innerHTML = `${spiele.length > 1 ? `<label class="nlwahl">Game <select id="nlspiel">${spiele.map((x, i) => `<option value="${i}" ${i === w.spiel ? 'selected' : ''}>${esc(new Date(x.zeit).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ': ' + x.spieler.map(p => p.name).join(', '))}</option>`).join('')}</select></label>` : ''}
+<div class="nlleute"><button type="button" data-a="nlwer" data-v="-1" aria-pressed="${w.p < 0}"><b>Everyone</b></button>${s.spieler.map((p, i) => { const [r, n] = quote(l, i); return `<button type="button" data-a="nlwer" data-v="${i}" aria-pressed="${w.p === i}" style="--f:${G.FARBEN[i]}"><span class="kopf">${A.puppe(p.av)}</span><b>${esc(p.name)}<small>${r} of ${n} right</small></b></button>`; }).join('')}</div>
+<button type="button" class="nlnur" role="switch" aria-checked="${w.nur}" data-a="nlnur"><span>Only show mistakes</span><i></i></button>
+${sicht.length ? Object.keys(RUNDE).map(t => { const r = sicht.filter(q => q.t === t); return r.length ? `<h3>${RUNDE[t]}</h3><ul>${r.map(q => `<li>${q.thema ? `<small>${esc(q.thema)}</small>` : ''}<b>${esc(q.frage)}</b><p>${esc(q.antwort)}</p><div>${q.wer.map(([p, x, ok]) => `<span class="${ok ? 'ja' : ok === 0 ? 'nein' : ''}">${ok ? I.haken : ok === 0 ? I.zu : ''}${esc(name(s, p))}${x ? ': ' + esc(x) : ''}</span>`).join('')}</div></li>`).join('')}</ul>` : ''; }).join('') : `<p>${l.length ? 'No mistakes here. Barakalla!' : 'Nothing has been answered yet.'}</p>`}`;
+  };
+  const alsText = () => {
+    const s = spiele[w.spiel], l = liste(s.log), sicht = sieht(l, w.nur, w.p);
+    return `Ask the Choynak: ${s.spieler.map((p, i) => { const [r, n] = quote(l, i); return `${p.name} ${zahl(p.k)} so‘m (${r} of ${n} right)`; }).join(', ')}\n` + Object.keys(RUNDE).map(t => { const r = sicht.filter(q => q.t === t); return r.length ? `\n${RUNDE[t]}\n` + r.map(q => `- ${q.frage}\n  Answer: ${q.antwort}\n  ${q.wer.map(([p, x, ok]) => `${ok ? '✓' : ok === 0 ? '✗' : '·'} ${name(s, p)}${x ? ` (${x})` : ''}`).join(', ')}`).join('\n') + '\n' : ''; }).join('');
+  };
+  const sammle = () => { const j = jetzt(), alt = lager.lies('spiele', []); return [...(j ? [j] : []), ...(Array.isArray(alt) ? alt : []).filter(x => x.nr !== j?.nr)]; };
+  G.nachlese = () => sammle().length > 0;
+  ACT.nachlese = () => { spiele = sammle(); if (!spiele.length) return; Object.assign(w, { spiel: 0, p: -1, nur: false }); $('#menue').close(); zeichne(); $('#nachlese').showModal(); $('#nachlese').scrollTop = 0; };
+  ACT.nlwer = v => { w.p = +v; zeichne(); };
+  ACT.nlnur = () => { w.nur = !w.nur; zeichne(); };
+  ACT.nlkopie = async (_, el) => { try { await navigator.clipboard.writeText(alsText()); el.textContent = 'Copied!'; } catch { el.textContent = 'Copying is not allowed here'; } setTimeout(() => { el.textContent = 'Copy as text'; }, 2500); };
+  document.addEventListener('change', e => { if (e.target.id === 'nlspiel') { Object.assign(w, { spiel: +e.target.value, p: -1 }); zeichne(); } });
+  /* Every device keeps the last twelve finished games */
+  G.NACH.ende = () => { const j = jetzt(); if (!j) return; const alt = lager.lies('spiele', []); lager.setz('spiele', [j, ...(Array.isArray(alt) ? alt : []).filter(x => x.nr !== j.nr)].slice(0, 12)); };
 })();
 </script>
 <script>
@@ -2269,7 +2340,7 @@ ${auf ? los ? `<ol class="rang finrang">${x.r.map((j, i) => `<li style="--d:${0.
   ACT.ut = () => setz('ut', !pref.ut);
   ACT.schalter = v => setz(v, !pref[v]);
   ACT.voll = () => { const d = document, e = d.documentElement; try { d.fullscreenElement ? d.exitFullscreen() : e.requestFullscreen?.()?.catch?.(() => {}); } catch { /* not allowed */ } };
-  ACT.menue = () => { $('#mEnde').hidden = ['titel', 'netz'].includes(G.S.s); $('#mEnde').textContent = N.an ? N.host ? 'Close the table for everyone' : 'Leave the table' : 'End the game'; $('#mEnde').dataset.sicher = ''; $('#menue').showModal(); };
+  ACT.menue = () => { $('#mNach').hidden = !G.nachlese(); $('#mEnde').hidden = ['titel', 'netz'].includes(G.S.s); $('#mEnde').textContent = N.an ? N.host ? 'Close the table for everyone' : 'Leave the table' : 'End the game'; $('#mEnde').dataset.sicher = ''; $('#menue').showModal(); };
   ACT.regeln = () => { $('#menue').close(); $('#regeln').showModal(); };
   ACT.quellen = () => { $('#menue').close(); $('#quellen').showModal(); };
   ACT.zu = (_, el) => el.closest('dialog').close();
